@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maaa I'm sorry ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffe0e9, #ffc2d1, #ffb3c6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(255, 70, 120, 0.2);
+            z-index: 2;
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 65px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            color: #e63968;
+            margin: 15px 0;
+            font-size: 32px;
+        }
+
+        p {
+            color: #754052;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: #ff4d79;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e62e60;
+            transform: scale(1.05);
+        }
+
+        #message {
+            display: none;
+            margin-top: 25px;
+            animation: appear 1s ease;
+        }
+
+        #message h2 {
+            color: #e63968;
+            margin-bottom: 10px;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 25px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <h1>Maaaa</h1>
+
+        <p>
+           Maaa sorry napo dinapo mauulit bati napooo tayoo pleasee :(
+        </p>
+
+        <p>
+           kala ko poo kasi okay lang diko naman po alam na magiging ganun kaya sorry napoo maa 
+           diko napo uulitin yun promise poo sorry po talagaaa
+        </p>
+
+        <button onclick="showMessage()">
+            Click Here For The Message Extension ❤️
+        </button>
+
+        <div id="message">
+            <h2>Eto pa pooo</h2>
+            <p>
+                maaa sorry po talaga sa nagawa di ko po inaasahang ganun po mangyayari pero 
+                thankyou din pooo kasi anjan ikaw lagi nakikinig sa mga chikaa ko kahit wala
+                po akong kwenta kausap kahit andaldal kona anjan ka parin nakikinig sakin sobrang 
+                thankfull poo ako na nakilala at nakasama ko ikaw wabbwabb maa soorry poo ulit :( 
+            </p>
+            <h2>❤️ Sorry Debs ❤️</h2>
+        </div>
+
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("message").style.display = "block";
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("floating-heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration =
+                (Math.random() * 3 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+</body>
+</html>
